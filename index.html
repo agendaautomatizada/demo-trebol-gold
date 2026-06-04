@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo · Trebol Gold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:#1e293b;background:#ffffff;overflow-x:hidden;line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+:root{
+  --navy:#1b365d;--navy-dark:#0f2340;--navy-light:#2a4a7a;
+  --magenta:#e6007e;--magenta-dark:#c4006b;
+  --cyan:#00a1cb;--cyan-light:#00c4f0;
+  --gradient:linear-gradient(135deg,#e6007e 0%,#00a1cb 100%);
+  --gradient-soft:linear-gradient(135deg,rgba(230,0,126,.08) 0%,rgba(0,161,203,.08) 100%);
+  --white:#ffffff;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-400:#94a3b8;--gray-500:#64748b;--gray-600:#475569;--gray-700:#334155;--gray-800:#1e293b;--gray-900:#0f172a;
+  --green:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 12px rgba(0,0,0,.1);--shadow-lg:0 8px 30px rgba(0,0,0,.12);--shadow-xl:0 20px 60px rgba(0,0,0,.15);
+  --radius:12px;--radius-lg:20px;--radius-xl:28px;
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes typing{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-scale{opacity:0;transform:scale(.9);transition:all .6s cubic-bezier(.4,0,.2,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+.section{padding:80px 24px;position:relative;overflow:hidden;width:100%;background:var(--white)}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15;color:var(--navy)}
+.section-subtitle{font-size:clamp(15px,2.5vw,18px);color:var(--gray-500);margin-top:12px;max-width:680px;line-height:1.7}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:var(--gradient-soft);border:1px solid rgba(230,0,126,.15);border-radius:50px;font-size:12px;font-weight:600;color:var(--magenta);letter-spacing:.3px;text-transform:uppercase}
+@media(max-width:768px){.section{padding:60px 16px}}
+
+.sim-container{max-width:900px;margin:0 auto}
+.sim-scenarios{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px;justify-content:center}
+.sim-scenario-btn{padding:10px 20px;border-radius:50px;font-size:13px;font-weight:600;border:2px solid var(--gray-200);color:var(--gray-600);transition:all .3s;background:var(--white)}
+.sim-scenario-btn:hover{border-color:var(--magenta);color:var(--magenta)}
+.sim-scenario-btn.active{background:var(--gradient);color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(230,0,126,.3)}
+@keyframes scenarioPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,0,126,0);border-color:var(--gray-200);color:var(--gray-600);transform:scale(1)}50%{box-shadow:0 0 0 8px rgba(230,0,126,.15);border-color:var(--magenta);color:var(--magenta);transform:scale(1.04)}}
+.sim-scenario-btn.pulse:not(.active){animation:scenarioPulse 1.4s ease-in-out infinite}
+.sim-chat{background:var(--gray-50);border-radius:var(--radius-lg);border:1px solid var(--gray-200);overflow:hidden;box-shadow:var(--shadow-md)}
+.sim-chat-header{background:var(--gradient);padding:16px 20px;display:flex;align-items:center;gap:12px}
+.sim-chat-header .sim-av{width:44px;height:44px;border-radius:50%;background:#0f0f0f;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;border:2px solid rgba(255,255,255,.4);letter-spacing:-1px}
+.sim-chat-header .sim-info h5{font-size:15px;font-weight:700;color:#fff}
+.sim-chat-header .sim-info span{font-size:12px;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px}
+.sim-chat-header .sim-info span .online-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+.sim-chat-body{padding:20px;min-height:380px;max-height:540px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:var(--gray-50)}
+.sim-bubble{max-width:80%;padding:14px 18px;border-radius:16px;font-size:14px;line-height:1.6;animation:fadeInUp .4s ease both}
+.sim-bubble.bot{background:var(--white);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);color:var(--gray-800)}
+.sim-bubble.user{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sim-bubble .sim-time{font-size:10px;color:var(--gray-500);margin-top:6px;display:block}
+.sim-bubble.user .sim-time{color:rgba(255,255,255,.6)}
+.sim-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 16px}
+.sim-typing span{width:8px;height:8px;background:var(--gray-400);border-radius:50%;animation:typing 1.2s ease-in-out infinite}
+.sim-typing span:nth-child(2){animation-delay:.2s}
+.sim-typing span:nth-child(3){animation-delay:.4s}
+
+.sim-chat-footer{padding:14px 20px;border-top:1px solid var(--gray-200);display:flex;align-items:center;gap:10px;background:var(--white)}
+.sim-chat-footer .sim-input{flex:1;padding:12px 16px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:24px;font-size:13px;color:var(--gray-500)}
+.sim-chat-footer .sim-send{width:42px;height:42px;background:var(--gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0;box-shadow:0 4px 12px rgba(230,0,126,.3)}
+.sim-chat-footer .sim-send:hover{transform:scale(1.08)}
+
+.foot-note{text-align:center;margin-top:40px;font-size:12px;color:var(--gray-400);letter-spacing:.3px}
+.foot-note strong{color:var(--magenta);font-weight:700}
+</style>
+</head>
+<body>
+
+<section class="section" id="simulator"><div class="section-inner">
+  <div style="text-align:center">
+    <div class="badge reveal visible">Demo personalizada · Trebol Gold</div>
+  </div>
+  <div class="sim-container">
+    <div class="sim-scenarios reveal delay-3 visible">
+      <button class="sim-scenario-btn active" onclick="loadScenario(0)">1. Cotización de cadena</button>
+      <button class="sim-scenario-btn" onclick="loadScenario(1)">2. Seguimiento (cliente pendiente)</button>
+      <button class="sim-scenario-btn" onclick="loadScenario(2)">3. Mayoreo · sucursal cercana</button>
+    </div>
+    <div class="sim-chat reveal-scale delay-4 visible">
+      <div class="sim-chat-header">
+        <div class="sim-av">T</div>
+        <div class="sim-info"><h5>Trebol Gold</h5><span><span class="online-dot"></span> Asistente · responde 24/7</span></div>
+      </div>
+      <div class="sim-chat-body" id="simChatBody"></div>
+      <div class="sim-chat-footer">
+        <div class="sim-input">Selecciona un escenario para iniciar...</div>
+        <div class="sim-send"><i class="fa-solid fa-paper-plane" style="color:white;"></i></div>
+      </div>
+    </div>
+    <p class="foot-note">Esta es una <strong>vista previa funcional</strong>. El asistente se conecta a tu Instagram, WhatsApp y Messenger, y aprende del catálogo, existencias y reglas reales del negocio.</p>
+  </div>
+</div></section>
+
+<script>
+const scenarios=[
+  {title:'Cotización de cadena',messages:[
+    {type:'user',text:'Hola, vi sus cadenas en Insta. ¿Cuánto sale una Monaco Chain?',delay:600},
+    {type:'bot',text:'¡Hola! Bienvenido a **Trebol Gold** ✨ Manejamos Monaco Chain en varios largos y grosores. Para pasarte la info correcta, cuéntame rapidito: ¿es tu primera vez con nosotros o ya nos conocías?',delay:2800},
+    {type:'user',text:'Es la primera vez.',delay:6000},
+    {type:'bot',text:'Qué bueno tenerte por aquí 🙌\n\n¿La pieza es para ti o sería un regalo? Y si tienes idea, ¿qué largo te late más: corta tipo gargantilla, media o larga?',delay:8500},
+    {type:'user',text:'Para mí, largo medio.',delay:12500},
+    {type:'bot',text:'Va. Como el oro tiene movimientos constantes, te confirmo el precio del día. Para no marearte, te dejo 2 caminos rápidos:\n\n• Revisas las Monaco Chain que tenemos exhibidas en el perfil y me mandas captura de la que más te late\n• O me mandas foto de un modelo que ya hayas visto y te checo si lo tenemos\n\n¿Cuál te queda más fácil?',delay:15000},
+    {type:'user',text:'Te mando captura de una del perfil.',delay:20000},
+    {type:'bot',text:'Perfecto, te leo en cuanto la mandes 📩\n\nEn cuanto la vea, reviso existencia en la sucursal más cercana a ti y te paso el precio actualizado del día por aquí mismo. ¿En qué zona te ubicas? Así ya te confirmo cuál sucursal te queda más cómoda.',delay:23500}
+  ]},
+  {title:'Seguimiento (cliente pendiente)',messages:[
+    {type:'bot',text:'¡Hola de nuevo! 👋 Hace unos días nos pediste cotización de una pieza y nos quedamos al pendiente. No queremos dejarte en visto.\n\n¿Sigue siendo de tu interés o ya viste otra opción?',delay:600},
+    {type:'user',text:'Ay sí, sí me interesa, solo se me pasó responder.',delay:4500},
+    {type:'bot',text:'Tranquilo, suele pasar 😊\n\nTe cuento: como el oro tuvo movimiento esta semana, el precio que vimos hace unos días ya cambió un poco. ¿Quieres que te confirme el **precio actualizado de hoy** y te diga si la pieza sigue en existencia?',delay:8000},
+    {type:'user',text:'Sí por favor.',delay:12000},
+    {type:'bot',text:'Va, lo reviso y te paso el dato por aquí en un rato 📲\n\nMientras, una pregunta rápida para no hacerte ir en balde: ¿la pieza la querrías retirar en sucursal, o prefieres conocer las opciones que tenemos para hacértela llegar?',delay:15500},
+    {type:'user',text:'Mejor retirar en sucursal, ¿cuál me queda?',delay:19500},
+    {type:'bot',text:'Perfecto. ¿En qué zona o colonia te ubicas? Así te confirmo cuál de nuestras sucursales te queda más cercana y te paso ubicación + horario para que pases por la pieza una vez confirmada la existencia 📍',delay:23000}
+  ]},
+  {title:'Mayoreo · sucursal cercana',messages:[
+    {type:'user',text:'Buenas, tengo un local pequeño. Quiero ver precio de mayoreo en pulsos y dijes.',delay:600},
+    {type:'bot',text:'¡Hola! Qué gusto saludarte 🙌\n\nSí manejamos esquema mayoreo además del menudeo. Para pasarte la lista correcta, cuéntame: ¿más o menos cuántas piezas mueves al mes o por compra?',delay:2800},
+    {type:'user',text:'Unas 20 piezas al mes, depende del modelo.',delay:6500},
+    {type:'bot',text:'Buen volumen, con eso entras a nuestro esquema mayorista. Te propongo dos caminos para no marearte:\n\n• Te mando el catálogo de mayoreo por aquí y vamos marcando lo que te llama la atención\n• O pasas a la sucursal más cercana y revisas las piezas físicamente\n\n¿Cuál prefieres?',delay:9500},
+    {type:'user',text:'Mejor el catálogo por aquí, luego paso a la sucursal.',delay:14000},
+    {type:'bot',text:'Va. ¿En qué zona estás? Así te confirmo cuál sucursal te queda más cómoda para cuando quieras pasar 📍\n\nY en lo que me dices, te preparo el catálogo de mayoreo enfocado en **pulsos y dijes** para que vayas marcando.',delay:17500},
+    {type:'user',text:'Estoy por el centro.',delay:21500},
+    {type:'bot',text:'Perfecto, te confirmo en un momento la sucursal del centro y te paso el catálogo de mayoreo por aquí mismo 📩\n\nUna vez que marques las piezas que te interesan, te armamos la cotización formal con precio mayorista del día.',delay:24500}
+  ]}
+];
+let currentScenario=0,simTimeoutIds=[],simScrollTriggered=false,lastScenarioVisited=false;
+const simObserver=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting&&!simScrollTriggered){simScrollTriggered=true;setTimeout(()=>loadScenario(0),400)}})},{threshold:.3});
+const simSection=document.getElementById('simChatBody');if(simSection)simObserver.observe(simSection);
+
+function addBubble(msg,container){
+  const b=document.createElement('div');
+  b.className='sim-bubble '+msg.type;
+  const now=new Date();
+  const text=msg.text
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/\n/g,'<br>');
+  b.innerHTML=text+'<span class="sim-time">'+now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0')+'</span>';
+  container.appendChild(b);
+  container.scrollTop=container.scrollHeight;
+}
+function loadScenario(idx){
+  const btns=document.querySelectorAll('.sim-scenario-btn');
+  btns.forEach((b,i)=>{b.classList.toggle('active',i===idx);b.classList.remove('pulse');});
+  if(idx===scenarios.length-1)lastScenarioVisited=true;
+  simTimeoutIds.forEach(id=>clearTimeout(id));simTimeoutIds=[];
+  const body=document.getElementById('simChatBody');body.innerHTML='';currentScenario=idx;
+  let lastEnd=0;
+  scenarios[idx].messages.forEach(msg=>{
+    const end=msg.delay+(msg.type==='bot'?1200:0);
+    if(end>lastEnd)lastEnd=end;
+    const tid=setTimeout(()=>{
+      if(msg.type==='bot'){
+        const t=document.createElement('div');
+        t.className='sim-typing';
+        t.innerHTML='<span></span><span></span><span></span>';
+        body.appendChild(t);
+        body.scrollTop=body.scrollHeight;
+        setTimeout(()=>{t.remove();addBubble(msg,body)},1200);
+      } else addBubble(msg,body);
+    },msg.delay);
+    simTimeoutIds.push(tid);
+  });
+  if(idx<scenarios.length-1){
+    const nextTid=setTimeout(()=>{
+      if(!lastScenarioVisited&&currentScenario===idx){
+        const nextBtn=document.querySelectorAll('.sim-scenario-btn')[idx+1];
+        if(nextBtn&&!nextBtn.classList.contains('active'))nextBtn.classList.add('pulse');
+      }
+    },lastEnd+2500);
+    simTimeoutIds.push(nextTid);
+  }
+}
+</script>
+
+</body>
+</html>
